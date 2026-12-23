@@ -1,0 +1,33 @@
+{
+  "version": "0.1.0",
+  "domains": [
+    {
+      "id": "GOV_POLICY",
+      "label": "Government and Policy"
+    },
+    {
+      "id": "COMPUTE_INFRA",
+      "label": "Compute and Infrastructure"
+    },
+    {
+      "id": "MODELS_RESEARCH",
+      "label": "Models and Research"
+    },
+    {
+      "id": "PLATFORMS_AGENTS",
+      "label": "Platforms and Agentic Systems"
+    },
+    {
+      "id": "INDUSTRY_ADOPTION",
+      "label": "Industry Adoption"
+    },
+    {
+      "id": "CAPITAL_PARTNERSHIPS",
+      "label": "Capital and Partnerships"
+    },
+    {
+      "id": "TALENT_WORKFORCE",
+      "label": "Talent and Workforce"
+    }
+  ]
+}
