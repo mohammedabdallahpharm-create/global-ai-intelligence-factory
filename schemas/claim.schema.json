@@ -1,97 +1,40 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Claim",
   "type": "object",
   "additionalProperties": false,
-  "title": "Claim",
-  "required": [
-    "claim_id",
-    "statement",
-    "subject_entity_id",
-    "evidence_status",
-    "source_refs",
-    "created_at"
-  ],
+  "required": ["claim_id", "statement", "subject_entity_id", "evidence_status", "evidence", "created_at"],
   "properties": {
-    "claim_id": {
-      "type": "string",
-      "pattern": "^CLM-[A-Z0-9-]+$"
+    "claim_id": {"type":"string","pattern":"^CLM-[A-Z0-9-]+$"},
+    "statement": {"type":"string","minLength":10},
+    "subject_entity_id": {"type":"string","pattern":"^ENT-[A-Z0-9-]+$"},
+    "related_entity_ids": {"type":"array","items":{"type":"string","pattern":"^ENT-[A-Z0-9-]+$"},"uniqueItems":true},
+    "evidence_status": {"enum":["VERIFIED","ANNOUNCED","REPORTED","INFERRED","HYPOTHESIS","UNVERIFIED"]},
+    "confidence": {"enum":["HIGH","MEDIUM","LOW","NOT_ASSESSED"]},
+    "evidence": {
+      "type":"array","items":{
+        "type":"object","additionalProperties":false,
+        "required":["source_ref","locator","excerpt","relationship","snapshot_sha256"],
+        "properties":{
+          "source_ref":{"type":"string","pattern":"^SRC-[A-Z0-9-]+$"},
+          "locator":{"type":"string","minLength":1},
+          "excerpt":{"type":"string","minLength":1},
+          "relationship":{"enum":["SUPPORTS","CONTRADICTS","CONTEXT"]},
+          "snapshot_sha256":{"type":"string","pattern":"^[a-fA-F0-9]{64}$"}
+        }
+      }
     },
-    "statement": {
-      "type": "string",
-      "minLength": 10
-    },
-    "subject_entity_id": {
-      "type": "string",
-      "pattern": "^ENT-[A-Z0-9-]+$"
-    },
-    "evidence_status": {
-      "enum": [
-        "VERIFIED",
-        "ANNOUNCED",
-        "REPORTED",
-        "INFERRED",
-        "HYPOTHESIS",
-        "UNVERIFIED"
-      ]
-    },
-    "confidence": {
-      "enum": [
-        "HIGH",
-        "MEDIUM",
-        "LOW",
-        "NOT_ASSESSED"
-      ]
-    },
-    "source_refs": {
-      "type": "array",
-      "items": {
-        "type": "string",
-        "pattern": "^SRC-[A-Z0-9-]+$"
-      },
-      "minItems": 1,
-      "uniqueItems": true
-    },
-    "evidence_locator": {
-      "type": "string"
-    },
-    "evidence_excerpt": {
-      "type": "string"
-    },
-    "published_at": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "format": "date-time"
-    },
-    "occurred_at": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "format": "date-time"
-    },
-    "effective_at": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "format": "date-time"
-    },
-    "observed_at": {
-      "type": "string",
-      "format": "date-time"
-    },
-    "created_at": {
-      "type": "string",
-      "format": "date-time"
-    },
-    "reviewed_at": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "format": "date-time"
-    }
-  }
+    "published_at":{"type":["string","null"],"format":"date-time"},
+    "occurred_at":{"type":["string","null"],"format":"date-time"},
+    "effective_at":{"type":["string","null"],"format":"date-time"},
+    "observed_at":{"type":"string","format":"date-time"},
+    "created_at":{"type":"string","format":"date-time"},
+    "reviewed_at":{"type":["string","null"],"format":"date-time"},
+    "reviewer":{"type":["string","null"]},
+    "limitations":{"type":"array","items":{"type":"string"}}
+  },
+  "allOf":[{
+    "if":{"properties":{"evidence_status":{"const":"VERIFIED"}},"required":["evidence_status"]},
+    "then":{"properties":{"evidence":{"minItems":1},"reviewed_at":{"type":"string","format":"date-time"},"reviewer":{"type":"string","minLength":1}},"required":["reviewed_at","reviewer"]}
+  }]
 }
