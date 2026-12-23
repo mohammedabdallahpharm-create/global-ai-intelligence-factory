@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "title": "Entity",
+  "required": [
+    "entity_id",
+    "canonical_name",
+    "entity_type",
+    "geography_ids",
+    "domain_ids",
+    "claim_refs",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "entity_id": {
+      "type": "string",
+      "pattern": "^ENT-[A-Z0-9-]+$"
+    },
+    "canonical_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "native_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "entity_type": {
+      "enum": [
+        "ORGANIZATION",
+        "GOVERNMENT_BODY",
+        "UNIVERSITY",
+        "RESEARCH_LAB",
+        "AI_MODEL",
+        "TECHNOLOGY",
+        "INFRASTRUCTURE_ASSET",
+        "POLICY",
+        "PROGRAM",
+        "INVESTMENT_FUND",
+        "DEPLOYMENT",
+        "STANDARD"
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "geography_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "domain_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "website": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri"
+    },
+    "claim_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^CLM-[A-Z0-9-]+$"
+      },
+      "minItems": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "record_status": {
+      "enum": [
+        "ACTIVE",
+        "INACTIVE",
+        "MERGED",
+        "UNDER_REVIEW"
+      ]
+    }
+  }
+}
