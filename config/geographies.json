@@ -1,0 +1,68 @@
+{
+  "version": "0.1.0",
+  "geographies": [
+    {
+      "id": "USA",
+      "kind": "country",
+      "name": "United States",
+      "iso_alpha3": "USA",
+      "parent_id": null
+    },
+    {
+      "id": "CHN",
+      "kind": "country",
+      "name": "China",
+      "iso_alpha3": "CHN",
+      "parent_id": null
+    },
+    {
+      "id": "GCC",
+      "kind": "region",
+      "name": "Gulf Cooperation Council",
+      "iso_alpha3": null,
+      "parent_id": null
+    },
+    {
+      "id": "BHR",
+      "kind": "country",
+      "name": "Bahrain",
+      "iso_alpha3": "BHR",
+      "parent_id": "GCC"
+    },
+    {
+      "id": "KWT",
+      "kind": "country",
+      "name": "Kuwait",
+      "iso_alpha3": "KWT",
+      "parent_id": "GCC"
+    },
+    {
+      "id": "OMN",
+      "kind": "country",
+      "name": "Oman",
+      "iso_alpha3": "OMN",
+      "parent_id": "GCC"
+    },
+    {
+      "id": "QAT",
+      "kind": "country",
+      "name": "Qatar",
+      "iso_alpha3": "QAT",
+      "parent_id": "GCC"
+    },
+    {
+      "id": "SAU",
+      "kind": "country",
+      "name": "Saudi Arabia",
+      "iso_alpha3": "SAU",
+      "parent_id": "GCC"
+    },
+    {
+      "id": "ARE",
+      "kind": "country",
+      "name": "United Arab Emirates",
+      "iso_alpha3": "ARE",
+      "parent_id": "GCC"
+    }
+  ]
+}
