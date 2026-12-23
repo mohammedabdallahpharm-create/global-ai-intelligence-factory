@@ -1,0 +1,42 @@
+{
+  "evidence_status": [
+    "VERIFIED",
+    "ANNOUNCED",
+    "REPORTED",
+    "INFERRED",
+    "HYPOTHESIS",
+    "UNVERIFIED"
+  ],
+  "confidence": [
+    "HIGH",
+    "MEDIUM",
+    "LOW",
+    "NOT_ASSESSED"
+  ],
+  "source_types": [
+    "GOVERNMENT",
+    "REGULATOR",
+    "COMPANY_PRIMARY",
+    "ACADEMIC",
+    "STANDARD_BODY",
+    "RESEARCH_INSTITUTE",
+    "NEWS",
+    "OTHER"
+  ],
+  "relationship_types": [
+    "PARTNERED_WITH",
+    "INVESTED_IN",
+    "ACQUIRED",
+    "RESEARCH_COLLABORATION_WITH",
+    "SUPPLIES",
+    "DEPLOYS",
+    "OPERATES",
+    "REGULATES",
+    "FUNDS",
+    "LOCATED_IN",
+    "MEMBER_OF",
+    "BUILDS",
+    "USES",
+    "COMPETES_WITH"
+  ]
+}
