@@ -1,0 +1,15 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Conflict","type":"object","additionalProperties":false,
+  "required":["conflict_id","conflict_type","claim_refs","status","description","created_at"],
+  "properties":{
+    "conflict_id":{"type":"string","pattern":"^CNF-[A-Z0-9-]+$"},
+    "conflict_type":{"enum":["CONTRADICTORY_EVIDENCE","ENTITY_IDENTITY","TEMPORAL","SOURCE_DISAGREEMENT","OTHER"]},
+    "claim_refs":{"type":"array","items":{"type":"string","pattern":"^CLM-[A-Z0-9-]+$"},"minItems":2,"uniqueItems":true},
+    "status":{"enum":["OPEN","UNDER_REVIEW","RESOLVED","ACCEPTED_UNRESOLVED"]},
+    "description":{"type":"string","minLength":10},
+    "resolution":{"type":["string","null"]},
+    "created_at":{"type":"string","format":"date-time"},
+    "resolved_at":{"type":["string","null"],"format":"date-time"}
+  }
+}

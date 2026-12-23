@@ -1,0 +1,15 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Review","type":"object","additionalProperties":false,
+  "required":["review_id","record_type","record_ref","reviewer","reviewed_at","decision","severity","rationale"],
+  "properties":{
+    "review_id":{"type":"string","pattern":"^REV-[A-Z0-9-]+$"},
+    "record_type":{"enum":["CLAIM","ENTITY","RELATIONSHIP","SIGNAL","IMPACT"]},
+    "record_ref":{"type":"string","minLength":1},
+    "reviewer":{"type":"string","minLength":1},
+    "reviewed_at":{"type":"string","format":"date-time"},
+    "decision":{"enum":["APPROVE","REJECT","REQUEST_CHANGES","DEFER"]},
+    "severity":{"enum":["BLOCKER","MAJOR","MINOR","ADVISORY"]},
+    "rationale":{"type":"string","minLength":5}
+  }
+}

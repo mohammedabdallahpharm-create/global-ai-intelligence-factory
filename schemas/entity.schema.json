@@ -99,6 +99,38 @@
         "MERGED",
         "UNDER_REVIEW"
       ]
+    },
+    "merged_into_entity_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^ENT-[A-Z0-9-]+$"
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "record_status": {
+            "const": "MERGED"
+          }
+        },
+        "required": [
+          "record_status"
+        ]
+      },
+      "then": {
+        "required": [
+          "merged_into_entity_id"
+        ],
+        "properties": {
+          "merged_into_entity_id": {
+            "type": "string",
+            "pattern": "^ENT-[A-Z0-9-]+$"
+          }
+        }
+      }
+    }
+  ]
 }
