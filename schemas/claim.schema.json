@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "title": "Claim",
+  "required": [
+    "claim_id",
+    "statement",
+    "subject_entity_id",
+    "evidence_status",
+    "source_refs",
+    "created_at"
+  ],
+  "properties": {
+    "claim_id": {
+      "type": "string",
+      "pattern": "^CLM-[A-Z0-9-]+$"
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 10
+    },
+    "subject_entity_id": {
+      "type": "string",
+      "pattern": "^ENT-[A-Z0-9-]+$"
+    },
+    "evidence_status": {
+      "enum": [
+        "VERIFIED",
+        "ANNOUNCED",
+        "REPORTED",
+        "INFERRED",
+        "HYPOTHESIS",
+        "UNVERIFIED"
+      ]
+    },
+    "confidence": {
+      "enum": [
+        "HIGH",
+        "MEDIUM",
+        "LOW",
+        "NOT_ASSESSED"
+      ]
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^SRC-[A-Z0-9-]+$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "evidence_locator": {
+      "type": "string"
+    },
+    "evidence_excerpt": {
+      "type": "string"
+    },
+    "published_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "occurred_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "effective_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reviewed_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    }
+  }
+}
