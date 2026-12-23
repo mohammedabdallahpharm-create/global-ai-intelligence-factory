@@ -1,49 +1,37 @@
 # Quality Gates and Release Policy
 
 ## Gate 1 — Source integrity
-- URL resolves or an archived copy is documented.
-- Publisher, source type and publication date are identified (or explicitly unknown).
-- Source is relevant to the claim.
-- Access and reuse are permitted.
+- Source URL uses HTTP(S); archive URL is retained when available.
+- Publisher, source type and publication date are identified or explicitly unknown.
+- Source-specific evidence stores locator, excerpt, role and snapshot SHA-256.
 
 ## Gate 2 — Claim integrity
-- Claim is atomic and unambiguous.
-- Evidence locator is precise enough to re-check.
-- Status matches what the source establishes.
-- Dates and milestones are not conflated.
-- Contradictory evidence is recorded.
+- Claim is atomic, relevant and temporally precise.
+- VERIFIED requires at least one evidence item, named reviewer and review timestamp.
+- Contradictory evidence is preserved as CONTRADICTS and/or a Conflict record.
 
 ## Gate 3 — Entity integrity
-- Identity is established sufficiently.
-- Stable ID is unique.
-- Name variants and aliases are recorded.
-- Headquarters, jurisdiction and operating geography are not conflated.
-- Duplicate candidates are checked.
+- IDs are unique; canonical names are checked for duplicates.
+- Geography and domain IDs resolve to controlled configuration.
+- MERGED entities identify an existing merge target.
 
 ## Gate 4 — Relationship integrity
-- Both endpoints resolve.
-- Type is controlled.
-- At least one supporting claim is linked.
-- Direction and time scope are correct.
-- No relationship is inferred from mere association.
+- Both endpoints and claims resolve.
+- Supporting claims identify both endpoints.
+- VERIFIED relationships cannot rely on non-VERIFIED claims.
+- Self-edges, duplicate/reversed duplicate edges and invalid date ranges are rejected.
 
 ## Gate 5 — Signal and impact integrity
-- Signal has a dated event or documented change.
-- Signal is distinct from interpretation.
-- Impact links evidence and states assumptions.
-- Alternatives and limitations are noted where material.
+- Signals are dated and cannot rely on HYPOTHESIS or UNVERIFIED claims.
+- Impacts remain interpretations with explicit assumptions and alternatives.
 
 ## Gate 6 — Release review
 - Schema and referential integrity pass.
-- High-impact or sensitive claims receive human review.
-- Reviewer and review date are recorded.
-- Corrections and unresolved conflicts are visible.
-- Release notes describe material changes.
+- Review records identify reviewer, decision, severity and rationale.
+- Unresolved conflicts remain visible. Blockers prevent publication.
 
 ## Severity
-- **Blocker:** fabricated/missing source, invalid reference, unsupported material relationship, misleading operational status, privacy/security issue.
-- **Major:** ambiguous claim, missing date, unresolved material conflict, duplicate entity.
-- **Minor:** incomplete metadata that does not change interpretation.
-- **Advisory:** wording, formatting or optional metadata.
-
-Blockers must be resolved before publication. Major issues must be resolved or excluded. Minor and advisory issues may be tracked with owner and due date.
+BLOCKER: fabricated/missing source, invalid reference, unsupported material relationship, unsafe URL or privacy/security issue.
+MAJOR: ambiguous claim, missing date, unresolved material conflict or duplicate entity.
+MINOR: incomplete non-material metadata.
+ADVISORY: wording or formatting.
