@@ -1,61 +1,16 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "type": "object",
-  "additionalProperties": false,
-  "title": "Source",
-  "required": [
-    "source_id",
-    "title",
-    "publisher",
-    "url",
-    "source_type",
-    "captured_at"
-  ],
-  "properties": {
-    "source_id": {
-      "type": "string",
-      "pattern": "^SRC-[A-Z0-9-]+$"
-    },
-    "title": {
-      "type": "string",
-      "minLength": 1
-    },
-    "publisher": {
-      "type": "string",
-      "minLength": 1
-    },
-    "url": {
-      "type": "string",
-      "format": "uri"
-    },
-    "source_type": {
-      "enum": [
-        "GOVERNMENT",
-        "REGULATOR",
-        "COMPANY_PRIMARY",
-        "ACADEMIC",
-        "STANDARD_BODY",
-        "RESEARCH_INSTITUTE",
-        "NEWS",
-        "OTHER"
-      ]
-    },
-    "published_at": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "format": "date-time"
-    },
-    "captured_at": {
-      "type": "string",
-      "format": "date-time"
-    },
-    "language": {
-      "type": "string"
-    },
-    "reliability_notes": {
-      "type": "string"
-    }
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Source","type":"object","additionalProperties":false,
+  "required":["source_id","title","publisher","url","source_type","captured_at"],
+  "properties":{
+    "source_id":{"type":"string","pattern":"^SRC-[A-Z0-9-]+$"},
+    "title":{"type":"string","minLength":1},"publisher":{"type":"string","minLength":1},
+    "url":{"type":"string","format":"uri","pattern":"^https?://"},
+    "archive_url":{"type":["string","null"],"format":"uri","pattern":"^https?://"},
+    "source_type":{"enum":["GOVERNMENT","REGULATOR","COMPANY_PRIMARY","ACADEMIC","STANDARD_BODY","RESEARCH_INSTITUTE","NEWS","OTHER"]},
+    "published_at":{"type":["string","null"],"format":"date-time"},
+    "captured_at":{"type":"string","format":"date-time"},
+    "language":{"type":"string"},"reliability_notes":{"type":"string"},
+    "content_sha256":{"type":["string","null"],"pattern":"^[a-fA-F0-9]{64}$"}
   }
 }
