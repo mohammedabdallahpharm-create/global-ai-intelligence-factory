@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "title": "Signal",
+  "required": [
+    "signal_id",
+    "title",
+    "event_date",
+    "geography_ids",
+    "claim_refs",
+    "signal_status",
+    "created_at"
+  ],
+  "properties": {
+    "signal_id": {
+      "type": "string",
+      "pattern": "^SIG-[A-Z0-9-]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary": {
+      "type": "string"
+    },
+    "event_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "geography_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "entity_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^ENT-[A-Z0-9-]+$"
+      }
+    },
+    "claim_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^CLM-[A-Z0-9-]+$"
+      },
+      "minItems": 1
+    },
+    "signal_status": {
+      "enum": [
+        "OBSERVED",
+        "ANNOUNCED",
+        "REPORTED",
+        "UNDER_REVIEW"
+      ]
+    },
+    "materiality": {
+      "enum": [
+        "HIGH",
+        "MEDIUM",
+        "LOW",
+        "NOT_ASSESSED"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
