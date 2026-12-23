@@ -149,8 +149,9 @@ export function validateDataset(rootDir = process.cwd()) {
   for (const r of data.relationships ?? []) {
     if (!r || typeof r !== "object") continue;
     const key = [r.source_entity_id, r.relationship_type, r.target_entity_id, r.valid_from ?? "", r.valid_to ?? ""].join("|");
+    const symmetricTypes = new Set(["PARTNERED_WITH", "RESEARCH_COLLABORATION_WITH", "COMPETES_WITH"]);
     const reverse = [r.target_entity_id, r.relationship_type, r.source_entity_id, r.valid_from ?? "", r.valid_to ?? ""].join("|");
-    if (edgeKeys.has(key) || edgeKeys.has(reverse)) errors.push(`relationship ${r.relationship_id}: duplicate or reversed duplicate edge`);
+    if (edgeKeys.has(key) || (symmetricTypes.has(r.relationship_type) && edgeKeys.has(reverse))) errors.push(`relationship ${r.relationship_id}: duplicate or reversed duplicate edge`);
     edgeKeys.add(key);
   }
   const canonicalNames = new Map();
