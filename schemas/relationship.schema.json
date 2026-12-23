@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "title": "Relationship",
+  "required": [
+    "relationship_id",
+    "source_entity_id",
+    "target_entity_id",
+    "relationship_type",
+    "claim_refs",
+    "evidence_status",
+    "created_at"
+  ],
+  "properties": {
+    "relationship_id": {
+      "type": "string",
+      "pattern": "^REL-[A-Z0-9-]+$"
+    },
+    "source_entity_id": {
+      "type": "string",
+      "pattern": "^ENT-[A-Z0-9-]+$"
+    },
+    "target_entity_id": {
+      "type": "string",
+      "pattern": "^ENT-[A-Z0-9-]+$"
+    },
+    "relationship_type": {
+      "enum": [
+        "PARTNERED_WITH",
+        "INVESTED_IN",
+        "ACQUIRED",
+        "RESEARCH_COLLABORATION_WITH",
+        "SUPPLIES",
+        "DEPLOYS",
+        "OPERATES",
+        "REGULATES",
+        "FUNDS",
+        "LOCATED_IN",
+        "MEMBER_OF",
+        "BUILDS",
+        "USES",
+        "COMPETES_WITH"
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "claim_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^CLM-[A-Z0-9-]+$"
+      },
+      "minItems": 1
+    },
+    "evidence_status": {
+      "enum": [
+        "VERIFIED",
+        "ANNOUNCED",
+        "REPORTED",
+        "INFERRED",
+        "HYPOTHESIS",
+        "UNVERIFIED"
+      ]
+    },
+    "valid_from": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "valid_to": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
