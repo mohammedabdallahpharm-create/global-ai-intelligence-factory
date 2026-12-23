@@ -1,3 +1,5 @@
 # Data registries
 
-Starter collections are intentionally empty. Add factual records only after source capture and review. Do not add placeholder records that look like verified facts.
+All registries are intentionally empty at project bootstrap. Do not add illustrative or fabricated research records. New records must pass the schemas and cross-reference validator.
+
+Collections: sources, claims, entities, relationships, signals, impacts, reviews and conflicts.
